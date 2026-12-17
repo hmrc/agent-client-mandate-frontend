@@ -24,12 +24,12 @@ import play.api.i18n.Messages
 import uk.gov.hmrc.agentclientmandate.config.AppConfig
 import uk.gov.hmrc.agentclientmandate.models.PrincipalTaxIdentifiers
 import uk.gov.hmrc.agentclientmandate.utils.DelegationUtils
-import uk.gov.hmrc.domain.{AtedUtr, Generator}
+import uk.gov.hmrc.domain.AtedUtr
 import uk.gov.hmrc.play.bootstrap.config.ServicesConfig
 
 class DelegationUtilsSpec extends PlaySpec with MockitoSugar {
 
-  val atedUtr: AtedUtr = new Generator().nextAtedUtr
+  val atedUtr: AtedUtr = AtedUtr("XN1200000100001")
 
   given appConfig: AppConfig = mock[AppConfig]
   given messages: Messages = mock[Messages]

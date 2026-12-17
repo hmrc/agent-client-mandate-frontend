@@ -36,7 +36,7 @@ import uk.gov.hmrc.agentclientmandate.service.{AgentClientMandateService, DataCa
 import uk.gov.hmrc.agentclientmandate.views
 import uk.gov.hmrc.agentclientmandate.views.html.agent.agentSummary.{clients, noClientsNoPending}
 import uk.gov.hmrc.auth.core.AuthConnector
-import uk.gov.hmrc.domain.{AtedUtr, Generator}
+import uk.gov.hmrc.domain.AtedUtr
 import unit.uk.gov.hmrc.agentclientmandate.builders.{AgentBuilder, AuthenticatedWrapperBuilder, MockControllerSetup, SessionBuilder}
 
 import scala.concurrent.ExecutionContext.Implicits.global
@@ -76,7 +76,7 @@ class AgentSummaryControllerSpec extends PlaySpec with MockitoSugar with BeforeA
   val mandateId: String = "12345678"
   val time1: Instant = Instant.now()
   val service: String = "ATED"
-  val atedUtr: AtedUtr = new Generator().nextAtedUtr
+  val atedUtr: AtedUtr = AtedUtr("XN1200000100001")
 
   val clientParty: Party = Party("12345678", "test client", PartyType.Individual, ContactDetails("a.a@a.com", None))
   val clientParty1: Party = Party("12345679", "test client1", PartyType.Individual, ContactDetails("aa.aa@a.com", None))

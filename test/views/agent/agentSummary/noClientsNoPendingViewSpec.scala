@@ -28,7 +28,6 @@ import play.api.test.FakeRequest
 import uk.gov.hmrc.agentclientmandate.models._
 import uk.gov.hmrc.agentclientmandate.views
 import uk.gov.hmrc.agentclientmandate.views.html.agent.agentSummary.noClientsNoPending
-import uk.gov.hmrc.domain.{AtedUtr, Generator}
 import unit.uk.gov.hmrc.agentclientmandate.builders.AgentBuilder
 
 class noClientsNoPendingViewSpec extends AnyFeatureSpec
@@ -40,7 +39,6 @@ class noClientsNoPendingViewSpec extends AnyFeatureSpec
   val mandateId = "12345678"
   val time1: Instant = Instant.now()
   val service: String = "ATED"
-  val atedUtr: AtedUtr = new Generator().nextAtedUtr
 
   given request: FakeRequest[AnyContentAsEmpty.type] = FakeRequest()
   val injectedViewInstanceNoClientsNoPending: noClientsNoPending = app.injector.instanceOf[views.html.agent.agentSummary.noClientsNoPending]
