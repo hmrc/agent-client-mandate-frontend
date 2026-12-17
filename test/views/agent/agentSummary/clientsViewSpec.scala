@@ -30,7 +30,6 @@ import uk.gov.hmrc.agentclientmandate.service.Mandates
 import uk.gov.hmrc.agentclientmandate.viewModelsAndForms.FilterClientsForm._
 import uk.gov.hmrc.agentclientmandate.views
 import uk.gov.hmrc.agentclientmandate.views.html.agent.agentSummary.clients
-import uk.gov.hmrc.domain.{AtedUtr, Generator}
 import unit.uk.gov.hmrc.agentclientmandate.builders.AgentBuilder
 
 class clientsViewSpec extends AnyFeatureSpec
@@ -42,7 +41,6 @@ class clientsViewSpec extends AnyFeatureSpec
   val mandateId = "12345678"
   val time1: Instant = Instant.now()
   val service = "ATED"
-  val atedUtr: AtedUtr = new Generator().nextAtedUtr
 
   val clientParty: Party = Party("12345678", "test client", PartyType.Individual, ContactDetails("a.a@a.com", None))
   val clientParty1: Party = Party("12345679", "test client1", PartyType.Individual, ContactDetails("aa.aa@a.com", None))
