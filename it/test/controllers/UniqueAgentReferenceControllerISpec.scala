@@ -17,7 +17,7 @@
 package controllers
 
 import com.github.tomakehurst.wiremock.client.WireMock.*
-import helpers.{AgentBusinessUtrGenerator, IntegrationSpec}
+import helpers.IntegrationSpec
 import play.api.http.Status.{OK, SEE_OTHER}
 import play.api.libs.json.Format
 import play.api.libs.ws.WSResponse
@@ -29,7 +29,7 @@ class UniqueAgentReferenceControllerISpec
     with MandateConstants {
 
   private def stubAuthorisedAgent(): Unit = {
-    val agentRefNo = new AgentBusinessUtrGenerator().nextAgentBusinessUtr
+    val agentRefNo = "AARN0123456"
 
     stubFor(
       post(urlMatching("/auth/authorise"))

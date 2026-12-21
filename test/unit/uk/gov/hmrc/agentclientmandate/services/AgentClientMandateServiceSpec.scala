@@ -30,9 +30,8 @@ import uk.gov.hmrc.agentclientmandate.connectors.{AgentClientMandateConnector, B
 import uk.gov.hmrc.agentclientmandate.models._
 import uk.gov.hmrc.agentclientmandate.service.{AgentClientMandateService, DataCacheService, Mandates}
 import uk.gov.hmrc.agentclientmandate.viewModelsAndForms.{AgentEmail, ClientDisplayName, ClientMandateDisplayDetails, EditAgentAddressDetails}
-import uk.gov.hmrc.domain.AgentBusinessUtr
 import uk.gov.hmrc.http.{HeaderCarrier, HttpResponse}
-import unit.uk.gov.hmrc.agentclientmandate.builders.{AgentBuilder, AgentBusinessUtrGenerator}
+import unit.uk.gov.hmrc.agentclientmandate.builders.AgentBuilder
 
 import scala.concurrent.ExecutionContext.Implicits.global
 import scala.concurrent.Future
@@ -72,7 +71,6 @@ class AgentClientMandateServiceSpec extends PlaySpec with MockitoSugar with Befo
   val mockAgentClientMandateConnector: AgentClientMandateConnector = mock[AgentClientMandateConnector]
   val mockDataCacheService: DataCacheService = mock[DataCacheService]
   val mockBusinessCustomerConnector: BusinessCustomerConnector = mock[BusinessCustomerConnector]
-  val arn: AgentBusinessUtr = new AgentBusinessUtrGenerator().nextAgentBusinessUtr
 
   val validFormId: String = "some-from-id"
   val serviceName = "ATED"

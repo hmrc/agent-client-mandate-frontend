@@ -25,10 +25,9 @@ import play.api.libs.json.Json
 import play.api.test.Helpers._
 import uk.gov.hmrc.agentclientmandate.connectors.AgentClientMandateConnector
 import uk.gov.hmrc.agentclientmandate.models.{CreateMandateDto, _}
-import uk.gov.hmrc.domain.AgentBusinessUtr
 import uk.gov.hmrc.http._
 import uk.gov.hmrc.play.bootstrap.config.ServicesConfig
-import unit.uk.gov.hmrc.agentclientmandate.builders.{AgentBuilder, AgentBusinessUtrGenerator}
+import unit.uk.gov.hmrc.agentclientmandate.builders.AgentBuilder
 
 import scala.concurrent.ExecutionContext.Implicits.global
 import scala.concurrent.Future
@@ -51,7 +50,6 @@ class AgentClientMandateConnectorSpec extends PlaySpec  with MockitoSugar with B
 
   val mandateId = "12345678"
   val serviceName = "ATED"
-  val arn: AgentBusinessUtr = new AgentBusinessUtrGenerator().nextAgentBusinessUtr
 
   val mandateDto: CreateMandateDto = CreateMandateDto("test@test.com", "ATED", "client display name")
   given hc: HeaderCarrier = HeaderCarrier()
